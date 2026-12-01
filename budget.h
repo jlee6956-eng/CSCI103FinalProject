@@ -2,7 +2,7 @@
 #define BUDGET_H
 
 class Budget {
-    private:
+    protected:
     double monthlyAllowance;
     bool active;
     double balance;
@@ -12,5 +12,11 @@ class Budget {
     Budget(double allowance);
     virtual void setAllowance(double allowamce);
     double getAllowance() const;
-    void addExpense(double expense);
- 
+    virtual void addExpense(double expense);
+    double getBalance() const;
+    double getSpending() const;
+    virtual ~Budget() {}
+    void newMonth();
+};
+
+#endif
