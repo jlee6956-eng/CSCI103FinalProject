@@ -3,17 +3,18 @@
 
 #include "budget.h"
 
-class FlexibleBudget : public Budget{
+class FlexibleBudget : public Budget {
 public:
     FlexibleBudget(double allowance, double savingsGoal, double leewayPercent);
 
     void setLeewayPercent(double percent);
     double getLeewayPercent() const;
-
-    // Checks spending against allowance plus the percentage leeway
+    double getSavingsGoal() const;
+    bool metSavingsGoal() const;
     bool isOverBudget() const override;
 
 private:
+    double savingsGoal_;
     double leewayPercent_;
 };
 

@@ -16,8 +16,12 @@ double Budget::getAllowance() const {
 }
 
 void Budget::addExpense(double expense) {
+    if (expense <= 0) return;
     balance -= expense;
     totalSpending += expense;
+    if(expense <= 0){
+        return;
+    }
 }
 
 double Budget::getSpending() const {
@@ -32,3 +36,8 @@ void Budget::newMonth() {
     totalSpending = 0;
     balance = monthlyAllowance;
 }
+
+bool Budget::isOverBudget() const {
+    return getSpending() > getAllowance();
+}
+

@@ -2,7 +2,7 @@
 
 // 2. Constructor: parent first, then your own members
 FixedBudget::FixedBudget(double allowance)
-    : Budget(allowance), maxAllowance(allowance), warning(false), rejectedCounter(0), max_rejected(5) {}
+    : Budget(allowance), rejectedCounter(0), max_rejected(5) {}
 
 // 3. Override: decide, then either call the parent or handle the rejection
 bool FixedBudget::getWarning() const {
@@ -22,4 +22,9 @@ void FixedBudget::addExpense(double expense) {
     } else {
         rejectedCounter++;
     }
+}
+
+void FixedBudget::newMonth() {
+    Budget::newMonth();
+    rejectedCounter = 0;
 }

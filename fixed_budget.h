@@ -5,8 +5,6 @@
 
 class FixedBudget : public Budget {
     private:
-        double maxAllowance;
-        bool warning;
         int rejectedCounter;
         int max_rejected;
 
@@ -16,6 +14,7 @@ class FixedBudget : public Budget {
         int numRejections() const;
         void setMaxRejections(int val);
         virtual void addExpense(double expense) override;
+        void newMonth() override;
 
 };
 

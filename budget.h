@@ -16,7 +16,9 @@ class Budget {
     double getBalance() const;
     double getSpending() const;
     virtual ~Budget() {}
-    void newMonth();
+    virtual void newMonth();
+    virtual bool isOverBudget() const;
 };
+
 
 #endif
